@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="description" content="Mayur Retreat Lonavala – Premium Hotel & Spa on Mumbai-Pune Highway" />
+  <title>Mayur Retreat · Lonavala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:   #2B4028;
+      --sage:     #6B8F71;
+      --gold:     #C9A84C;
+      --cream:    #F7F4EE;
+      --stone:    #E8E2D9;
+      --ink:      #1A1A18;
+      --mist:     #F0EDE7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 56px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://www.mayurretreat.com/assets/images/Jacuzi_2101/jc1.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-out forwards;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.00); }
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(27,38,26,0.15) 0%,
+        rgba(27,38,26,0.05) 40%,
+        rgba(27,38,26,0.70) 80%,
+        rgba(27,38,26,0.88) 100%
+      );
+    }
+
+    .hero-logo {
+      position: absolute;
+      top: 32px; left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      filter: brightness(0) invert(1);
+      opacity: 0;
+      animation: fadeDown 0.8s 0.3s ease forwards;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      color: #fff;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s ease forwards;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 12vw, 68px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      opacity: 0.8;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--gold);
+      color: var(--forest);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .hero-cta:hover { background: #fff; color: var(--forest); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 20px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.5);
+      font-size: 9px; letter-spacing: 0.2em;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.4s ease forwards;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px; height: 32px;
+      background: rgba(255,255,255,0.35);
+      animation: scrollPulse 2s 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.35; transform: scaleY(1); }
+      50%      { opacity: 0.8;  transform: scaleY(0.6); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 72px 24px; }
+    .section-label {
+      font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 8vw, 46px);
+      font-weight: 300; line-height: 1.15;
+      color: var(--forest);
+      margin-bottom: 20px;
+    }
+    .section-body {
+      font-size: 14px; line-height: 1.85;
+      color: #555; max-width: 560px;
+    }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--forest); padding: 0; overflow: hidden; }
+
+    .gallery-header {
+      padding: 56px 24px 32px;
+      color: var(--cream);
+    }
+    .gallery-header .section-label { color: var(--gold); }
+    .gallery-header .section-title { color: var(--cream); margin-bottom: 0; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px 200px;
+      gap: 3px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child {
+      grid-column: 1 / -1;
+      height: 260px;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px 16px 14px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.6));
+      color: #fff; font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .gallery-footer {
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .gallery-footer a {
+      color: var(--gold); font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.4);
+      padding-bottom: 2px;
+    }
+
+    /* ── ROOMS ── */
+    .rooms { background: var(--cream); }
+
+    .rooms-grid {
+      display: grid;
+      gap: 2px;
+      margin-top: 36px;
+    }
+
+    .room-card {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      background: #fff;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.25s;
+    }
+    .room-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+    .room-card img {
+      width: 120px; height: 100px;
+      object-fit: cover;
+    }
+    .room-info {
+      padding: 14px 16px;
+      display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    }
+    .room-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; font-weight: 400;
+      color: var(--forest);
+    }
+    .room-desc {
+      font-size: 11px; color: #888; line-height: 1.5;
+    }
+    .room-arrow {
+      font-size: 18px; color: var(--gold);
+      margin-top: 6px; display: inline-block;
+    }
+
+    /* ── RECEPTION CARD ── */
+    .reception { background: var(--mist); }
+
+    .info-card {
+      background: #fff;
+      border-top: 3px solid var(--gold);
+      padding: 32px 24px;
+      margin-top: 32px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+
+    .info-row {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .info-icon {
+      width: 36px; height: 36px;
+      background: var(--forest);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+    .info-detail {}
+    .info-label {
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 4px;
+    }
+    .info-value {
+      font-size: 14px; color: var(--ink); line-height: 1.5;
+    }
+    .info-value a { color: var(--forest); text-decoration: none; }
+    .info-value a:hover { color: var(--gold); }
+
+    .checkin-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; padding-top: 12px;
+      border-top: 1px solid var(--stone);
+    }
+    .checkin-block { text-align: center; }
+    .checkin-label {
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--sage); margin-bottom: 6px;
+    }
+    .checkin-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 300; color: var(--forest);
+    }
+
+    /* ── WHATSAPP ── */
+    .whatsapp-section {
+      background: var(--forest);
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .whatsapp-section .section-title { color: var(--cream); margin-bottom: 12px; }
+    .whatsapp-section .section-body  { color: rgba(247,244,238,0.65); margin: 0 auto 36px; }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center; gap: 12px;
+      background: #25D366;
+      color: #fff;
+      padding: 16px 32px;
+      font-size: 14px; font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+    .wa-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .or-divider {
+      color: rgba(247,244,238,0.3);
+      font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin: 24px 0;
+    }
+    .call-links {
+      display: flex; flex-direction: column; gap: 8px; align-items: center;
+    }
+    .call-link {
+      color: var(--gold);
+      font-size: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      text-decoration: none; letter-spacing: 0.05em;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--cream); }
+
+    .reviews-grid {
+      display: flex; flex-direction: column; gap: 2px;
+      margin-top: 36px;
+    }
+
+    .review-card {
+      background: #fff;
+      padding: 24px;
+    }
+
+    .review-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .reviewer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 400; color: var(--forest);
+    }
+    .reviewer-tag {
+      font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--sage); margin-top: 3px;
+    }
+    .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; }
+
+    .review-text {
+      font-size: 13px; line-height: 1.8; color: #666;
+      font-style: italic;
+    }
+    .review-text::before { content: '\201C'; font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold); line-height: 0; vertical-align: -10px; margin-right: 4px; }
+
+    .review-meta {
+      display: flex; gap: 16px;
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid var(--stone);
+    }
+    .review-meta-item { font-size: 10px; color: #aaa; }
+    .review-meta-item span { color: var(--forest); font-weight: 500; }
+
+    .review-cta {
+      text-align: center; margin-top: 28px;
+    }
+    .review-cta a {
+      display: inline-block;
+      padding: 13px 28px;
+      border: 1px solid var(--forest);
+      color: var(--forest);
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .review-cta a:hover { background: var(--forest); color: var(--cream); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 48px 24px 36px;
+      text-align: center;
+    }
+    footer img { width: 120px; filter: brightness(0) invert(1); margin-bottom: 24px; }
+    .footer-links {
+      display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.4);
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-size: 10px; color: rgba(255,255,255,0.2); letter-spacing: 0.1em;
+    }
+    .footer-social {
+      margin-bottom: 20px;
+    }
+    .footer-social a {
+      color: var(--gold); font-size: 11px; letter-spacing: 0.15em;
+      text-decoration: none;
+    }
+
+    /* ── STICKY WHATSAPP PILL ── */
+    .sticky-wa {
+      position: fixed;
+      bottom: 24px; right: 20px;
+      z-index: 999;
+      background: #25D366;
+      color: #fff;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .sticky-wa:hover { transform: scale(1.1); }
+    .sticky-wa svg { width: 26px; height: 26px; }
+
+    /* ── RESPONSIVE ── */
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 260px 220px;
+      }
+      .gallery-item:first-child {
+        grid-column: 1 / -1;
+        height: 300px;
+      }
+      .rooms-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg, .hero-logo, .hero-content, .scroll-hint { animation: none; }
+      .hero-logo { opacity: 1; }
+      .hero-content { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <img
+      class="hero-logo"
+      src="https://www.mayurretreat.com/assets/images/mayur/logocolor.png"
+      alt="Mayur Retreat"
+    />
+    <div class="hero-content">
+      <p class="hero-eyebrow">Lonavala · Mumbai–Pune Highway</p>
+      <h1 class="hero-title">Mayur<br/>Retreat</h1>
+      <p class="hero-sub">Premium Hotel &amp; Spa</p>
+      <a
+        class="hero-cta"
+        href="https://bookings.retreathospitality.com/?&propertyId=10805&chainId=10803"
+        target="_blank"
+      >Book Your Stay</a>
+    </div>
+    <div class="scroll-hint">Explore</div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section class="gallery">
+    <div class="gallery-header">
+      <span class="section-label">Our Spaces</span>
+      <h2 class="section-title">Where Every<br/>Room Tells a Story</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://www.mayurretreat.com/assets/images/Jacuzi_2101/jc1.jpg" alt="Jacuzzi Suite" loading="lazy" />
+        <span class="gallery-item-label">Jacuzzi Suite</span>
+      </div>
+      <div class="gallery-item">
+        <img src="https://www.mayurretreat.com/assets/images/Premium/p1.jpg" alt="Premium Room" loading="lazy" />
+        <span class="gallery-item-label">Premium Room</span>
+      </div>
+      <div class="gallery-item">
+        <img src="https://www.mayurretreat.com/assets/images/Royal_Dlx_BathTub/rd1.jpg" alt="Royal Deluxe" loading="lazy" />
+        <span class="gallery-item-label">Royal Deluxe</span>
+      </div>
+      <div class="gallery-item">
+        <img src="https://www.mayurretreat.com/assets/images/Suite/s1.jpg" alt="Family Suite" loading="lazy" />
+        <span class="gallery-item-label">Family Suite</span>
+      </div>
+      <div class="gallery-item">
+        <img src="https://www.mayurretreat.com/assets/images/popup3.jpg" alt="Property View" loading="lazy" />
+        <span class="gallery-item-label">The Property</span>
+      </div>
+    </div>
+    <div class="gallery-footer">
+      <a href="https://www.mayurretreat.com/gallery.php" target="_blank">View Full Gallery →</a>
+    </div>
+  </section>
+
+  <!-- ── ROOMS ── -->
+  <section class="rooms">
+    <span class="section-label">Accommodation</span>
+    <h2 class="section-title">Choose Your<br/>Retreat</h2>
+    <p class="section-body">From cosy premium rooms to lavish jacuzzi suites — every stay is crafted for comfort in the hills of Lonavala.</p>
+    <div class="rooms-grid">
+      <a class="room-card" href="https://www.mayurretreat.com/premium.php" target="_blank">
+        <img src="https://www.mayurretreat.com/assets/images/Premium/p1.jpg" alt="Premium Room" loading="lazy" />
+        <div class="room-info">
+          <div class="room-name">Premium Room</div>
+          <div class="room-desc">King bed · Mini fridge · Mountain views</div>
+          <span class="room-arrow">→</span>
+        </div>
+      </a>
+      <a class="room-card" href="https://www.mayurretreat.com/p_room_balcony.php" target="_blank">
+        <img src="https://www.mayurretreat.com/assets/images/Premium/p1.jpg" alt="Premium with Balcony" loading="lazy" />
+        <div class="room-info">
+          <div class="room-name">Premium + Balcony</div>
+          <div class="room-desc">Private balcony · Scenic hill views</div>
+          <span class="room-arrow">→</span>
+        </div>
+      </a>
+      <a class="room-card" href="https://www.mayurretreat.com/royaldeluxe.php" target="_blank">
+        <img src="https://www.mayurretreat.com/assets/images/Royal_Dlx_BathTub/rd1.jpg" alt="Royal Deluxe" loading="lazy" />
+        <div class="room-info">
+          <div class="room-name">Royal Deluxe</div>
+          <div class="room-desc">Bathtub · Elegant interiors · King bed</div>
+          <span class="room-arrow">→</span>
+        </div>
+      </a>
+      <a class="room-card" href="https://www.mayurretreat.com/familysuite.php" target="_blank">
+        <img src="https://www.mayurretreat.com/assets/images/Suite/s1.jpg" alt="Family Suite" loading="lazy" />
+        <div class="room-info">
+          <div class="room-name">Family Suite</div>
+          <div class="room-desc">380 sq ft · 2 rooms · Living area</div>
+          <span class="room-arrow">→</span>
+        </div>
+      </a>
+      <a class="room-card" href="https://www.mayurretreat.com/juniorsuite.php" target="_blank">
+        <img src="https://www.mayurretreat.com/assets/images/Jacuzi_2101/jc1.jpg" alt="Jacuzzi Suite" loading="lazy" />
+        <div class="room-info">
+          <div class="room-name">Jacuzzi Suite</div>
+          <div class="room-desc">480 sq ft · In-room Jacuzzi · Luxury</div>
+          <span class="room-arrow">→</span>
+        </div>
+      </a>
+      <a class="room-card" href="https://www.mayurretreat.com/cottagesuite.php" target="_blank">
+        <img src="https://www.mayurretreat.com/assets/images/Premium/p1.jpg" alt="Cottage Suite" loading="lazy" />
+        <div class="room-info">
+          <div class="room-name">Cottage Suite</div>
+          <div class="room-desc">Private cottage · Jacuzzi · Nature</div>
+          <span class="room-arrow">→</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── RECEPTION CARD ── -->
+  <section class="reception">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">Reception &amp;<br/>Guest Info</h2>
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div class="info-detail">
+          <div class="info-label">Address</div>
+          <div class="info-value">
+            <a href="https://www.google.com/maps/place/Mayur+Retreat+%26+Spa,+Arsiwalla+Villa,+Old+Mumbai-Pune+Highway,+Near+L%26T+Learning+Centre,+Next+to+Dargah,+Lonavala,+Maharashtra+-+410401" target="_blank">
+              S. No. 28/37, Mumbai–Pune Road,<br/>Lonavala, Pune – 410401
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div class="info-detail">
+          <div class="info-label">Phone</div>
+          <div class="info-value">
+            <a href="tel:8380004197">+91 8380004197</a><br/>
+            <a href="tel:8380088960">+91 8380088960</a>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">✉️</div>
+        <div class="info-detail">
+          <div class="info-label">Email</div>
+          <div class="info-value">
+            <a href="mailto:mayurretreat@gmail.com">mayurretreat@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="checkin-row">
+        <div class="checkin-block">
+          <div class="checkin-label">Check-in</div>
+          <div class="checkin-time">12:00</div>
+        </div>
+        <div class="checkin-block">
+          <div class="checkin-label">Check-out</div>
+          <div class="checkin-time">10:00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHATSAPP ── -->
+  <section class="whatsapp-section">
+    <span class="section-label">Quick Connect</span>
+    <h2 class="section-title">Chat With Us<br/>Instantly</h2>
+    <p class="section-body">Questions about rooms, packages, events, or special requests? We're one tap away on WhatsApp.</p>
+    <a class="wa-btn" href="https://api.whatsapp.com/send?phone=918380004197&text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Mayur%20Retreat%20Lonavala." target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Chat on WhatsApp
+    </a>
+    <div class="or-divider">or call us directly</div>
+    <div class="call-links">
+      <a class="call-link" href="tel:8380004197">+91 83800 04197</a>
+      <a class="call-link" href="tel:8380088960">+91 83800 88960</a>
+    </div>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section class="reviews">
+    <span class="section-label">Guest Stories</span>
+    <h2 class="section-title">What Our<br/>Guests Say</h2>
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-top">
+          <div>
+            <div class="reviewer-name">Arvind Singh</div>
+            <div class="reviewer-tag">Care Health Insurance · Group Stay</div>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+        <p class="review-text">Food and service were excellent at your hotel and staff was very helpful. We will recommend this resort to everyone.</p>
+        <div class="review-meta">
+          <div class="review-meta-item">Rooms <span>5.0</span></div>
+          <div class="review-meta-item">Service <span>5.0</span></div>
+          <div class="review-meta-item">Location <span>5.0</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div>
+            <div class="reviewer-name">Priyanshi Jhalani</div>
+            <div class="reviewer-tag">Leisure · Couple</div>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+        <p class="review-text">Unforgettable experience! The hotel's prime location, coupled with the well-appointed rooms and exceptional service, made our vacation truly special.</p>
+        <div class="review-meta">
+          <div class="review-meta-item">Rooms <span>5.0</span></div>
+          <div class="review-meta-item">Service <span>5.0</span></div>
+          <div class="review-meta-item">Location <span>5.0</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div>
+            <div class="reviewer-name">Bhushan Dalvi</div>
+            <div class="reviewer-tag">Leisure Stay</div>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+        <p class="review-text">Nice arrangement, good management and service, beautiful organisation, delicious food quality.</p>
+        <div class="review-meta">
+          <div class="review-meta-item">Rooms <span>5.0</span></div>
+          <div class="review-meta-item">Service <span>5.0</span></div>
+          <div class="review-meta-item">Location <span>5.0</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div>
+            <div class="reviewer-name">Prashant Sonawane</div>
+            <div class="reviewer-tag">Family Stay</div>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+        <p class="review-text">It is a pleasant experience staying here. This hotel has the best service for rooms as well as food. I had a great time in Lonavala — one must visit this place!</p>
+        <div class="review-meta">
+          <div class="review-meta-item">Rooms <span>5.0</span></div>
+          <div class="review-meta-item">Service <span>5.0</span></div>
+          <div class="review-meta-item">Location <span>5.0</span></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="review-cta">
+      <a href="https://g.page/r/CYqFofLKvjb_EBM/review" target="_blank">Share Your Experience →</a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <img src="https://www.mayurretreat.com/assets/images/mayur/logocolor.png" alt="Mayur Retreat" />
+    <div class="footer-social">
+      <a href="https://www.instagram.com/mayur_retreat" target="_blank">@mayur_retreat on Instagram</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.mayurretreat.com/" target="_blank">Website</a>
+      <a href="https://bookings.retreathospitality.com/?&propertyId=10805&chainId=10803" target="_blank">Book Now</a>
+      <a href="mailto:reservations@retreathospitality.com">Email Us</a>
+    </div>
+    <p class="footer-copy">© 2025 Hotel Mayur Retreat, Lonavala · All Rights Reserved</p>
+  </footer>
+
+  <!-- ── STICKY WA BUTTON ── -->
+  <a class="sticky-wa" href="https://api.whatsapp.com/send?phone=918380004197&text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Mayur%20Retreat%20Lonavala." target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+</body>
+</html>
